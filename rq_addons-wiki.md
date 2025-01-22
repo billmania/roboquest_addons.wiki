@@ -11,6 +11,8 @@ Functionality which is not part of the standard RoboQuest application software, 
 
 ## Calculating range, azimuth, and elevation
 
+Provided by ChatGPT — treat with skepticism.
+
 This process typically requires knowledge of the camera's intrinsic parameters and the APRIL tag's size.
 
 ### 1. **Camera Intrinsic Parameters**:
