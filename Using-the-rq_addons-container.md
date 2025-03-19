@@ -64,4 +64,12 @@ chmod +x MLX90614_node.py
 ./MLX90614_node.py
 ```
 
-Use the Roboquest browser UI to verify 
+Use the Roboquest browser UI to verify temperature data is available.
+
+To terminate the MLX 90614 node and the rq_addons container
+
+```
+Ctl-C
+deactivate
+Ctl-D
+```
