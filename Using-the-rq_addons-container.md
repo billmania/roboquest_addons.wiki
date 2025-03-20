@@ -43,7 +43,7 @@ Find the ROS_DOMAIN_ID in the updater.log file.
 grep --binary-files=text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
 ```
 
-Start the Roboquest application
+Start the Roboquest application. If the new ROS topic hasn't been configured in the browser UI, by adding a UI widget which uses it, do that now and save the configuration.
 
 ```
 systemctl start roboquest-updater.service
