@@ -6,7 +6,7 @@ The rq_addons docker container provides the ability to add user nodes to the Rob
 
 ## Building the container
 
-This procedure assumes the container is built directly on the Roboquest robot. To start the procedure, connect from your desktop to the robot.
+This procedure builds the container directly on the Roboquest robot. To start the procedure, connect from your desktop to the robot.
 
 ```
 ssh roboquest@<IP address>
