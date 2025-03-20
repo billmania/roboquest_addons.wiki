@@ -35,6 +35,7 @@ cd /root/ros2ws
 
 docker build -t rq_addons -f Dockerfile.roboquest_addons .
 ```
+The docker build step usually runs for about 13 minutes on the Raspberry Pi 4B.
 
 Find the ROS_DOMAIN_ID in the updater.log file.
 
