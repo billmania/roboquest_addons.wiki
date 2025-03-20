@@ -24,7 +24,9 @@ mkdir -p /root/ros2ws/src ; cd /root/ros2ws
 wget https://raw.githubusercontent.com/billmania/roboquest/refs/heads/main/ros2ws/Dockerfile.roboquest_addons -O Dockerfile.roboquest_addons
 ```
 
-Verify the Dockerfile.roboquest_addons has the MLX90614 components included.
+Verify the Dockerfile.roboquest_addons has the MLX90614 components included and not marked as comments.
+
+Next, retrieve the roboquest_addons repository and build the docker image.
 
 ```
 cd /root/ros2ws/src
@@ -50,7 +52,7 @@ docker container ls
 
 Edit the file /root/ros2ws/src/roboquest_addons/scripts/dstart.sh
 
-* adjust the value or ROS_DOMAIN_ID
+* correct the value assigned to ROS_DOMAIN_ID
 * replace "-d" with "-it"
 
 Start the rq_addons container manually
@@ -64,9 +66,9 @@ chmod +x MLX90614_node.py
 ./MLX90614_node.py
 ```
 
-Use the Roboquest browser UI to verify temperature data is available.
+Use the Roboquest browser UI to verify MLX90614 temperature data is available.
 
-To terminate the MLX 90614 node and the rq_addons container
+Terminate the MLX90614_node and the rq_addons container
 
 ```
 Ctl-C
