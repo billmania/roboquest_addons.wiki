@@ -6,6 +6,8 @@ The camera is controlled from the rq_core package. To verify a functional camera
 1. sudo libcamera-hello --list-cameras # to find CSI cameras
     the ArduCam should appear as an "ov5647" camera
 2. sudo lsusb # to find USB cameras
+3. ros2 topic hz /rq_camera_node0/camera_info # to confirm the camera is working
+
 
 ### Supported cameras
 
