@@ -45,7 +45,7 @@ six
 4. retrieve the ROS_DOMAIN_ID from the updater log and set the environment variable
 ```
 grep ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
-export ROS_DOMAIN_ID=XX
+export ROS_DOMAIN_ID=XX # <== replace XX with your ID
 ```
 5. start the containers
 ```
