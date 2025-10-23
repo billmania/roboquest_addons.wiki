@@ -24,5 +24,45 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
 # Print the APRIL tag(s)
 Tags must be from the 36h11 family. At least tags 583, 584, 585, and 586 must be printed. Print the first two so they are 10.2 cm on a side. Print the second two so they are 15.2 cm on a side.
 The tags can be retrieved from [APRIL tags](https://github.com/AprilRobotics/apriltag-imgs)
-# Manually start rq_core
-# Manually start rq_autonomy_demo
+# Define a path
+The path to follow is defined by a sequential list of tag IDs.
+1. ssh to the robot
+2. sudo -i
+3. mkdir /opt/persist/tags
+4. cd tags
+5. touch waypoints.txt
+6. add the ordered list of waypoints to the file, one per line like:
+```
+six
+five
+three
+six
+```
+# retrieve the docker images
+1. ssh to the robot
+2. docker pull registry.q4excellence.com:5678/rq_autonomy_demo_4rc1
+3. docker pull registry.q4excellence.com:5678/rq_core_25.1rc2
+4. retrieve the ROS_DOMAIN_ID from the updater log and set the environment variable
+5. start the containers
+```
+NAME=rq_core
+PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
+
+docker run -it --rm \
+        --privileged \
+        --network host \
+        --ipc host \
+        --env "ROS_DOMAIN_ID=72" \
+        --device /dev/gpiomem:/dev/gpiomem \
+        --device /dev/i2c-1:/dev/i2c-1 \
+        --device /dev/i2c-6:/dev/i2c-6 \
+        --device /dev/ttyS0:/dev/ttyS0 \
+        -v /dev/shm:/dev/shm \
+        -v /var/run/dbus:/var/run/dbus \
+        -v /run/udev:/run/udev \
+        -v /opt/persist:${PERSIST_DIR} \
+        -v ros_logs:/root/.ros/log \
+        --name $NAME \
+        "$IMAGE"
+
+```
