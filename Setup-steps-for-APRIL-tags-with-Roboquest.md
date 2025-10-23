@@ -22,6 +22,7 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/$/_1280x1024/'
 ```
 # Print the APRIL tag(s)
-# Upgrade rq_core image
+Tags must be from the 36h11 family. At least tags 583, 584, 585, and 586 must be printed. Print the first two so they are 10.2 cm on a side. Print the second two so they are 15.2 cm on a side.
+The tags can be retrieved from [APRIL tags](https://github.com/AprilRobotics/apriltag-imgs)
 # Manually start rq_core
 # Manually start rq_autonomy_demo
