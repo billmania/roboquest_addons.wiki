@@ -43,16 +43,19 @@ six
 2. docker pull registry.q4excellence.com:5678/rq_autonomy_demo_4rc1
 3. docker pull registry.q4excellence.com:5678/rq_core_25.1rc2
 4. retrieve the ROS_DOMAIN_ID from the updater log and set the environment variable
+```
+grep ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
+export ROS_DOMAIN_ID=XX
+```
 5. start the containers
 ```
-NAME=rq_core
 PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
 
-docker run -it --rm \
+docker run -d --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=72" \
+        --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
         --device /dev/gpiomem:/dev/gpiomem \
         --device /dev/i2c-1:/dev/i2c-1 \
         --device /dev/i2c-6:/dev/i2c-6 \
@@ -62,7 +65,8 @@ docker run -it --rm \
         -v /run/udev:/run/udev \
         -v /opt/persist:${PERSIST_DIR} \
         -v ros_logs:/root/.ros/log \
-        --name $NAME \
-        "$IMAGE"
+        --name rq_core_25.1rc2 \
+        "registry.q4excellence.com:5678/rq_core_25.1rc2"
 
+docker run -it --rm --privileged --network host --ipc host --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" -v /opt/persist/tags:/opt/persist/tags --name rq_autonomy_demo rq_autonomy_demo_4rc1
 ```
