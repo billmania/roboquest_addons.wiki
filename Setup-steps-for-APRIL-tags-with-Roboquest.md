@@ -1,6 +1,7 @@
 # Connect a camera
 The camera must be a CSI-connected ArduCam 5MP. Disconnect all other cameras
 # Stop roboquest-updater.service
+These steps are required each time after the robot is restarted. The Roboquest browser UI will be unavailable until the robot is restarted. 
 ```
 # ssh to the robot
 sudo systemctl stop roboquest-updater.service
