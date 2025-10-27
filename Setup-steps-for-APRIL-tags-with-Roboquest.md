@@ -22,8 +22,8 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/$/_1280x1024/'
 ```
 # Print the APRIL tag(s)
-Tags must be from the 36h11 family. At least tags 583, 584, 585, and 586 must be printed. Print the first two so they are 10.2 cm on a side. Print the second two so they are 15.2 cm on a side.
-The tags can be retrieved from [APRIL tags](https://github.com/AprilRobotics/apriltag-imgs)
+Tags must be from the 36h11 family. Tags 583, 584, 585, and 586 are supported by this demonstration version of the software. The tags can be retrieved from [Roboquest APRIL tags](https://github.com/billmania/roboquest_addons/tree/11-calculate-the-accurate-range-and-bearing-of-a-detected-april-tag-and-turn-the-robot/tags). Use a laser printer and print each image at 100%. The first two must be 10.2 cm on a side and the second two must be 15.2 cm on a side.
+
 # Define a path
 The path to follow is defined by a sequential list of tag IDs.
 1. ssh to the robot
@@ -31,7 +31,7 @@ The path to follow is defined by a sequential list of tag IDs.
 3. mkdir /opt/persist/tags
 4. cd /opt/persist/tags
 5. touch waypoints.txt
-6. add the ordered list of waypoints to the file, one per line like:
+6. add the ordered list of waypoints to the file, one per line like the following (where tag 586 is "six" and so on):
 ```
 six
 five
