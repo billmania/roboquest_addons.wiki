@@ -1,5 +1,13 @@
 # Connect a camera
-The camera must be a CSI-connected ArduCam 5MP. Disconnect all other cameras
+The camera must be a CSI-connected ArduCam 5MP. Disconnect all other cameras.
+```
+# to list USB cameras (and make sure there aren't any connected)
+lsusb -v 2>/dev/null | grep 'bFunctionClass.*Video'
+
+# to confirm a CSI camera is present
+v4l2-ctl --list-devices | grep -A 2 csi
+```
+
 # Stop roboquest-updater.service
 These steps are required each time after the robot is restarted. The Roboquest browser UI will be unavailable until the robot is restarted. 
 ```
