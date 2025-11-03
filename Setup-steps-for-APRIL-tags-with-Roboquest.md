@@ -5,7 +5,8 @@ The camera must be a CSI-connected ArduCam 5MP. Disconnect all other cameras.
 lsusb -v 2>/dev/null | grep 'bFunctionClass.*Video'
 
 # to confirm a CSI camera is present
-v4l2-ctl --list-devices | grep -A 2 csi
+v4l2-ctl --all -d /dev/video0 | grep -B 2 csi
+# output should include "unicam"
 ```
 
 # Stop roboquest-updater.service
