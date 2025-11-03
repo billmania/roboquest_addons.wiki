@@ -40,6 +40,9 @@ The output must look like:
 Tags must be from the 36h11 family. Tags 583, 584, 585, and 586 are supported by this demonstration version of the software. The tags can be retrieved from [Roboquest APRIL tags](https://github.com/billmania/roboquest_addons/tree/11-calculate-the-accurate-range-and-bearing-of-a-detected-april-tag-and-turn-the-robot/tags). Use a laser printer and print each image at 100%. The first two must be 10.2 cm on a side and the second two must be 15.2 cm on a side.
 
 # Define a path for the robot
+
+**Place the robot on blocks, so the tracks can spin freely without moving the robot.**
+
 The path to follow is defined by a sequential list of tag IDs.
 1. ssh to the robot
 2. sudo -i
