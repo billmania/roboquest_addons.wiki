@@ -31,10 +31,13 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/[/@ ]/_/g' \
         -e 's/$/_1280x1024/'
 ```
+
+The output must look like:
+**ov5647__base_soc_i2c0mux_i2c_1_ov5647_36_1280x1024**
 # Print the APRIL tag(s)
 Tags must be from the 36h11 family. Tags 583, 584, 585, and 586 are supported by this demonstration version of the software. The tags can be retrieved from [Roboquest APRIL tags](https://github.com/billmania/roboquest_addons/tree/11-calculate-the-accurate-range-and-bearing-of-a-detected-april-tag-and-turn-the-robot/tags). Use a laser printer and print each image at 100%. The first two must be 10.2 cm on a side and the second two must be 15.2 cm on a side.
 
-# Define a path
+# Define a path for the robot
 The path to follow is defined by a sequential list of tag IDs.
 1. ssh to the robot
 2. sudo -i
@@ -54,10 +57,10 @@ six
 3. docker pull registry.q4excellence.com:5678/rq_core_25.1rc2
 4. retrieve the ROS_DOMAIN_ID from the updater log and set the environment variable
 ```
-grep ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
-export ROS_DOMAIN_ID=XX # <== replace XX with your ID
+grep ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* INFO /export /'
 ```
-5. start the containers
+5. execute the output of the previous step
+6. start the containers
 ```
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
 
@@ -77,6 +80,9 @@ docker run -d --rm \
         -v ros_logs:/root/.ros/log \
         --name rq_core_25.1rc2 \
         "registry.q4excellence.com:5678/rq_core_25.1rc2"
+
+docker container ls
+# one container, named **rq_core_25.1rc2** should be running
 
 docker run -it --rm --privileged --network host --ipc host --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" -v /opt/persist/tags:/opt/persist/tags --name rq_autonomy_demo registry.q4excellence.com:5678/rq_autonomy_demo_4rc1
 ```
