@@ -1,6 +1,8 @@
 # Connect a camera
 The camera must be a CSI-connected ArduCam 5MP. Disconnect all other cameras.
 ```
+sudo -i
+
 # to list USB cameras (and make sure there aren't any connected)
 lsusb -v 2>/dev/null | grep 'bFunctionClass.*Video'
 
