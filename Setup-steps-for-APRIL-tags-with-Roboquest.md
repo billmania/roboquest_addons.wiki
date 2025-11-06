@@ -62,7 +62,7 @@ six
 3. docker pull registry.q4excellence.com:5678/rq_core_25.1rc2
 4. retrieve the ROS_DOMAIN_ID from the updater log and set the environment variable
 ```
-grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* INFO /export /'
+grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/'
 ```
 5. execute the output of the previous step
 6. start the containers
