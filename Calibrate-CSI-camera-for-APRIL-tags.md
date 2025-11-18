@@ -5,10 +5,6 @@ This procedure uses a ROS GUI application. That means you'll need an X server to
 ## Print the calibration chess board
 ## Start rq_camera_calibrate procedure
 1. ssh to the robot
-1. set the environment variables
-```
-export $(grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/')
-```
 1. stop the Roboquest application
 ```
 sudo systemctl stop roboquest-updater.service
@@ -17,7 +13,7 @@ sudo systemctl stop roboquest-updater.service
 ```
 libcamera-hello --list-cameras # camera 0 must be an ov5647
 ```
-1. create the name of the camera
+1. get the name of the camera
     1. save the output of this command and use it as CAMERA_NAME below
 ```
 libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
@@ -29,17 +25,28 @@ libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/[/@ ]/_/g' \
         -e 's/$/_1280x1024/'
 ```
-1. confirm the camera is functional by capturing a frame
+1. start the calibration process
 ```
-# may not be necessary
-
-v4l2-ctl \
-  --device 0 \
-  --set-fmt-video=width=1280,height=1024,pixelformat=MJPG \
-  --stream-mmap \
-  --stream-to=/tmp/image.jpg \
-  --stream-count=1
-```
+export $(grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/')
+export PERSIST_DIR=""
+docker run \
+    -d \
+    --rm \
+    --privileged \
+    --network host \
+    --ipc host \
+    --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
+    --device /dev/gpiomem:/dev/gpiomem \
+    --device /dev/i2c-1:/dev/i2c-1 \
+    --device /dev/i2c-6:/dev/i2c-6 \
+    --device /dev/ttyS0:/dev/ttyS0 \
+    -v /dev/shm:/dev/shm \
+    -v /var/run/dbus:/var/run/dbus \
+    -v /run/udev:/run/udev \
+    -v /opt/persist:${PERSIST_DIR} \
+    -v ros_logs:/root/.ros/log \
+    --name rq_core_25.1rc3 \
+    "registry.q4excellence.com:5678/rq_core_25.1rc3"
 
 docker run \
     -it \
@@ -54,16 +61,6 @@ docker run \
 
 source /opt/ros/humble/setup.bash
 mkdir -p /opt/persist/calibration
-```
-
-1. stream frames from the camera
-```
-ros2 \
-    run v4l2_camera v4l2_camera_node \
-    --ros-args \
-        -p image_size:="[1280, 1024]" \
-        --remap camera_frame_id:=camera_link_optical \
-        --remap video_device:=/dev/video0 &
 ```
 1. confirm frames are available
 ```
