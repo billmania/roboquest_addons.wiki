@@ -19,6 +19,9 @@ docker run \
     --rm \
     --privileged \
     --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
+    -v /dev/shm:/dev/shm \
+    -v /var/run/dbus:/var/run/dbus \
+    -v /opt/persist:${PERSIST_DIR} \
     --name rq_camera_calibration \
     rq_camera_calibration
 ```
