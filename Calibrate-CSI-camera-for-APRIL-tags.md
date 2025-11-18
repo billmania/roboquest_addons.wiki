@@ -62,8 +62,8 @@ ros2 \
     run v4l2_camera v4l2_camera_node \
     --ros-args \
         -p image_size:="[1280, 1024]" \
-        -p camera_frame_id:=camera_link_optical \
-        -p video_device:=/dev/video0 &
+        --remap camera_frame_id:=camera_link_optical \
+        --remap video_device:=/dev/video0 &
 ```
 1. confirm frames are available
 ```
