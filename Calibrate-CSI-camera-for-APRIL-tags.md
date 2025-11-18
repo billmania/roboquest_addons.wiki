@@ -78,3 +78,7 @@ ros2 \
     --ros-args \
         --remap image:=/rq_camera_node0/image_raw
 ```
+1. move the calibration file to the robot
+```
+mv ost.yaml /opt/persist/calibration/<camera_name>.yaml
+```
