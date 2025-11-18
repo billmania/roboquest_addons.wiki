@@ -24,6 +24,8 @@ docker run \
     -v /opt/persist:${PERSIST_DIR} \
     --name rq_camera_calibration \
     rq_camera_calibration
+
+source /opt/ros/humble/setup.bash
 ```
 ## Confirm the presence of the camera
 1. sudo libcamera-hello --list-cameras
