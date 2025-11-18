@@ -9,7 +9,7 @@ This procedure uses a ROS GUI application. That means you'll need an X server to
 ```
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
 
-        --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}"
+        
 ```
 1. setup the rq containers
 ```
@@ -19,6 +19,7 @@ docker run \
     -it \
     --rm \
     --privileged \
+    --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
     --name rq_camera_calibration \
     rq_camera_calibration
 ```
