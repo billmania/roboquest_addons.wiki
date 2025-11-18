@@ -5,11 +5,10 @@ This procedure uses a ROS GUI application. That means you'll need an X server to
 ## Print the calibration chess board
 ## Start rq_camera_calibrate procedure
 1. ssh to the robot
-1. retrieve the ROS_DOMAIN_ID
+1. set the environment variables
 ```
-export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
-
-        
+export $(grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/')
+export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"   
 ```
 1. setup the rq containers
 ```
