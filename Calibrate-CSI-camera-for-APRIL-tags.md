@@ -1,7 +1,18 @@
 # Camera calibration
 This step requires a calibration pattern and some additional software. The rq_core image contains a default calibration file for the CSI Arducam camera, but it will result in reduced accuracy for range calculations.
+## Setup GUI access
+This procedure uses a ROS GUI application. That means you'll need an X server to display the calibration application. The most straightforward method is to use the Roboquest Troubleshooting Terminal for executing the calibration application. This document describes that method.
 ## Print the calibration chess board
 ## Start rq_camera_calibrate container
+From the RQ Terminal:
+```
+docker run \
+    -it \
+    --rm \
+    --privileged \
+    --name rq_camera_calibration \
+    rq_camera_calibration
+```
 ## Confirm the presence of the camera
 1. sudo libcamera-hello --list-cameras
     1. camera 0 must be an ov5647
