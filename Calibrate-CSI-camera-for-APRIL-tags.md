@@ -1,9 +1,12 @@
 # Camera calibration
 This step requires a calibration pattern and some additional software. The rq_core image contains a default calibration file for the CSI Arducam camera, but it will result in reduced accuracy for range calculations.
 ## Setup GUI access
-This procedure uses a ROS GUI application. That means you'll need an X server to display the calibration application. The most straightforward method is to use the Roboquest Troubleshooting Terminal for executing the calibration application. This document describes that method.
+This procedure uses a ROS GUI application. Therefore, you'll need an X server to display the calibration application. The simplest method is to use the Roboquest Troubleshooting Terminal for executing the calibration application. This document describes that method.
+
 ## Print the calibration chess board
-## Start rq_camera_calibrate procedure
+
+## Setup to stream camera frames on the robot
+
 1. ssh to the robot
 1. stop the Roboquest application
 ```
@@ -25,10 +28,11 @@ libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/[/@ ]/_/g' \
         -e 's/$/_1280x1024/'
 ```
-1. start the calibration process
+1. start the rq_core container
 ```
 export $(grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/')
-export PERSIST_DIR=""
+export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
+
 docker run \
     -d \
     --rm \
@@ -47,27 +51,21 @@ docker run \
     -v ros_logs:/root/.ros/log \
     --name rq_core_25.1rc3 \
     "registry.q4excellence.com:5678/rq_core_25.1rc3"
+```
 
-docker run \
-    -it \
-    --rm \
-    --privileged \
-    --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
-    -v /dev/shm:/dev/shm \
-    -v /var/run/dbus:/var/run/dbus \
-    -v /opt/persist:/opt/persist \
-    --name rq_camera_calibration \
-    rq_camera_calibration
+## On the RQ Terminal
 
+1. set environment variables
+```
 source /opt/ros/humble/setup.bash
-mkdir -p /opt/persist/calibration
+export ROS_DOMAIN_ID=<YOUR ROBOT>
 ```
 1. confirm frames are available
 ```
 ros2 run rqt_image_view rqt_image_view
+Ctl-C
 ```
-## Run the calibration tool
-1. cameracalibrator
+1. Run the calibration tool
     1. The --size argument below gives the rows and columns on the checkerboard. Both values start counting from the upper left corner of the checkerboard, from the starting black square to the last black square. The --square argument is the length of the side of each square, in meters.
 ```
 ros2 \
