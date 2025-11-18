@@ -80,5 +80,6 @@ ros2 \
 ```
 1. move the calibration file to the robot
 ```
-mv ost.yaml /opt/persist/calibration/<camera_name>.yaml
+tar xzvf calibrationdata.tar.gz
+scp ost.yaml /opt/persist/calibration/<camera_name>.yaml
 ```
