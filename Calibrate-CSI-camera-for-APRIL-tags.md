@@ -3,9 +3,18 @@ This step requires a calibration pattern and some additional software. The rq_co
 ## Setup GUI access
 This procedure uses a ROS GUI application. That means you'll need an X server to display the calibration application. The most straightforward method is to use the Roboquest Troubleshooting Terminal for executing the calibration application. This document describes that method.
 ## Print the calibration chess board
-## Start rq_camera_calibrate container
-From the RQ Terminal:
+## Start rq_camera_calibrate procedure
+1. ssh to the robot
+1. retrieve the ROS_DOMAIN_ID
 ```
+export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
+
+        --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}"
+```
+1. setup the rq containers
+```
+sudo systemctl stop roboquest-updater.service
+
 docker run \
     -it \
     --rm \
