@@ -1,11 +1,12 @@
 # Camera calibration
 This step requires a calibration pattern and some additional software. The rq_core image contains a default calibration file for the CSI Arducam camera, but it will result in reduced accuracy for range calculations.
 ## Print the calibration chess board
-## Manually start rq_camera_calibrate
+## Start rq_camera_calibrate container
 ## Confirm the presence of the camera
 1. sudo libcamera-hello --list-cameras
     1. camera 0 must be an ov5647
 1. create the name of the camera
+    1. save the output of this command and use it as CAMERA_NAME below
 ```
 libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
    sed \
@@ -33,4 +34,22 @@ ros2 \
         -p image_size:="[1280, 1024]" \
         -p camera_frame_id:=camera_link_optical \
         -p video_device:=/dev/video0
+```
+1. confirm frames are available
+```
+ros2 run rqt_image_view rqt_image_view
+```
+## Run the calibration tool
+1. cameracalibrator
+    1. The --size argument below gives the rows and columns on the checkerboard. Both values start counting from the upper left corner of the checkerboard, from the starting black square to the last black square. The --square argument is the length of the side of each square, in meters.
+```
+ros2 \
+    run camera_calibration cameracalibrator \
+    --no-service-check \
+    -c ov5647 \
+    -p chessboard \
+    --size 7x9 \
+    --square 0.033 \
+    --ros-args \
+        --remap image:=/rq_camera_node0/image_raw
 ```
