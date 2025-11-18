@@ -18,7 +18,7 @@ These steps are required each time after the robot is restarted. The Roboquest b
 sudo systemctl stop roboquest-updater.service
 ```
 # Calibrate the camera
-
+See the separate [calibration page](https://github.com/billmania/roboquest_addons/wiki/Calibrate-CSI-camera-for-APRIL-tags).
 # Find camera device name
 This step verifies a CSI camera is connected. It also provides information which will be useful when troubleshooting.
 ```
