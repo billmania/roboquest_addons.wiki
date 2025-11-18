@@ -8,28 +8,15 @@ This procedure uses a ROS GUI application. That means you'll need an X server to
 1. set the environment variables
 ```
 export $(grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/')
-export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"   
 ```
-1. setup the rq containers
+1. stop the Roboquest application
 ```
 sudo systemctl stop roboquest-updater.service
-
-docker run \
-    -it \
-    --rm \
-    --privileged \
-    --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
-    -v /dev/shm:/dev/shm \
-    -v /var/run/dbus:/var/run/dbus \
-    -v /opt/persist:${PERSIST_DIR} \
-    --name rq_camera_calibration \
-    rq_camera_calibration
-
-source /opt/ros/humble/setup.bash
 ```
-## Confirm the presence of the camera
-1. sudo libcamera-hello --list-cameras
-    1. camera 0 must be an ov5647
+1. Confirm the presence of the camera
+```
+libcamera-hello --list-cameras # camera 0 must be an ov5647
+```
 1. create the name of the camera
     1. save the output of this command and use it as CAMERA_NAME below
 ```
@@ -44,13 +31,31 @@ libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
 ```
 1. confirm the camera is functional by capturing a frame
 ```
+# may not be necessary
+
 v4l2-ctl \
   --device 0 \
-  --set-fmt-video=width=1280,height=1014,pixelformat=MJPG \
+  --set-fmt-video=width=1280,height=1024,pixelformat=MJPG \
   --stream-mmap \
   --stream-to=/tmp/image.jpg \
   --stream-count=1
 ```
+
+docker run \
+    -it \
+    --rm \
+    --privileged \
+    --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
+    -v /dev/shm:/dev/shm \
+    -v /var/run/dbus:/var/run/dbus \
+    -v /opt/persist:/opt/persist \
+    --name rq_camera_calibration \
+    rq_camera_calibration
+
+source /opt/ros/humble/setup.bash
+mkdir -p /opt/persist/calibration
+```
+
 1. stream frames from the camera
 ```
 ros2 \
@@ -58,7 +63,7 @@ ros2 \
     --ros-args \
         -p image_size:="[1280, 1024]" \
         -p camera_frame_id:=camera_link_optical \
-        -p video_device:=/dev/video0
+        -p video_device:=/dev/video0 &
 ```
 1. confirm frames are available
 ```
