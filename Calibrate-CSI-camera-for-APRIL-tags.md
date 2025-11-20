@@ -55,6 +55,11 @@ docker run \
 
 ## On the RQ Terminal
 
+1. install required packages
+```
+sudo apt install \
+    ros-humble-camera-calibration
+```
 1. set environment variables
 ```
 source /opt/ros/humble/setup.bash
