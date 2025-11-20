@@ -78,8 +78,8 @@ ros2 \
     --no-service-check \
     -c ov5647 \
     -p chessboard \
-    --size 7x9 \
-    --square 0.033 \
+    --size <ROWS>x<COLUMNS> \
+    --square <SIZE_IN_M> \
     --ros-args \
         --remap image:=/rq_camera_node0/image_raw
 ```
