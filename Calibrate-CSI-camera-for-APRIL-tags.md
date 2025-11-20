@@ -55,13 +55,13 @@ docker run \
 
 ## On the RQ Terminal
 
-1. update the software packages
+1. update the software packages (just the first time)
 ```
 sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
 sudo apt update
 sudo apt upgrade -y
 ```
-1. install required packages
+1. install required packages (just the first time)
 ```
 sudo apt install -y \
     ros-humble-camera-calibration
