@@ -14,12 +14,12 @@ sudo systemctl stop roboquest-updater.service
 ```
 1. Confirm the presence of the camera
 ```
-libcamera-hello --list-cameras # camera 0 must be an ov5647
+sudo libcamera-hello --list-cameras # camera 0 must be an ov5647
 ```
 1. get the name of the camera
     1. save the output of this command and use it as CAMERA_NAME below
 ```
-libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
+sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
    sed \
         -e 's/^0 : ov5647 /ov5647 /' \
         -e 's/\[.*\]//' \
