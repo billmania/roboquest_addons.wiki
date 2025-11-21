@@ -8,15 +8,15 @@ This procedure uses a ROS GUI application. Therefore, you'll need an X server to
 ## Setup to stream camera frames on the robot
 
 1. ssh to the robot
-1. stop the Roboquest application
+2. stop the Roboquest application
 ```
 sudo systemctl stop roboquest-updater.service
 ```
-1. Confirm the presence of the camera
+3. Confirm the presence of the camera
 ```
 sudo libcamera-hello --list-cameras # camera 0 must be an ov5647
 ```
-1. get the name of the camera
+4. get the name of the camera
     1. save the output of this command and use it as CAMERA_NAME below
 ```
 sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
@@ -28,7 +28,7 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/[/@ ]/_/g' \
         -e 's/$/_1280x1024/'
 ```
-1. start the rq_core container
+5. start the rq_core container
 ```
 export $(grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/')
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
@@ -61,22 +61,22 @@ sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o
 sudo apt update
 sudo apt upgrade -y
 ```
-1. install required packages (just the first time)
+2. install required packages (just the first time)
 ```
 sudo apt install -y \
     ros-humble-camera-calibration
 ```
-1. set environment variables
+3. set environment variables
 ```
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=<YOUR ROBOT>
 ```
-1. confirm frames are available
+4. confirm frames are available
 ```
 ros2 run rqt_image_view rqt_image_view
 Ctl-C
 ```
-1. Run the calibration tool
+5. Run the calibration tool
     1. The --size argument below gives the rows and columns on the checkerboard. Both values start counting from the upper left corner of the checkerboard, from the starting black square to the last black square. The --square argument is the length of the side of each square, in meters.
 ```
 ros2 \
@@ -89,7 +89,16 @@ ros2 \
     --ros-args \
         --remap image:=/rq_camera_node0/image_raw
 ```
-1. move the calibration file to the robot
+With the checkerboard in view of the camera, you'll see output in the terminal similar to:
+```
+[WARN] [1763751136.671213420] [cameracalibrator]: No publishers available for topic /left. Using system default QoS for subscriber.
+[WARN] [1763751136.673486460] [cameracalibrator]: No publishers available for topic /right. Using system default QoS for subscriber.
+*** Added sample 1, p_x = 0.656, p_y = 0.398, p_size = 0.199, skew = 0.078
+```
+and the calibration window will show colored lines overlaid on the image.
+6. move the checkerboard around
+Move it around the camera's Field of View, slowly and through the corners and the center, until the CALIBRATE button is enabled. Click the button, and then the SAVE 
+7. move the calibration file to the robot
 ```
 tar xzvf calibrationdata.tar.gz
 scp ost.yaml /opt/persist/calibration/<camera_name>.yaml
