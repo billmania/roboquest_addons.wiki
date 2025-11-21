@@ -17,7 +17,7 @@ sudo systemctl stop roboquest-updater.service
 sudo libcamera-hello --list-cameras # camera 0 must be an ov5647
 ```
 4. get the name of the camera
-    1. save the output of this command and use it as CAMERA_NAME below
+    1. save the output of this command and use it as <CAMERA_NAME> below
 ```
 sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
    sed \
@@ -82,7 +82,7 @@ Ctl-C
 ros2 \
     run camera_calibration cameracalibrator \
     --no-service-check \
-    -c ov5647 \
+    -c <CAMERA_NAME> \
     -p chessboard \
     --size <ROWS>x<COLUMNS> \
     --square <SIZE_IN_M> \
@@ -97,9 +97,18 @@ With the checkerboard in view of the camera, you'll see output in the terminal s
 ```
 and the calibration window will show colored lines overlaid on the image.
 6. move the checkerboard around
-Move it around the camera's Field of View, slowly and through the corners and the center, until the CALIBRATE button is enabled. Click the button, and then the SAVE 
+Move it around the camera's Field of View, slowly and through the corners and the center, until the CALIBRATE button is enabled. Click the button, and then the SAVE
+
 7. move the calibration file to the robot
+    1. Clicking SAVE created the file /tmp/calibrationdata.tar.gz on the RQ Terminal.
+
 ```
-tar xzvf calibrationdata.tar.gz
-scp ost.yaml /opt/persist/calibration/<camera_name>.yaml
+mv /tmp/calibrationdata.tar.gz ~/Downloads
+cd ~/Downloads
+tar xzvf calibrationdata.tar.gz ost.yaml
+scp ost.yaml roboquest@<ROBOT IP>:~/
+```
+    2. ssh to the robot
+```
+sudo mv ost.yaml /opt/persist/calibration/<CAMERA_NAME>.yaml
 ```
