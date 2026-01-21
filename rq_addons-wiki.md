@@ -5,9 +5,12 @@ Functionality which is not part of the standard RoboQuest application software, 
 ## Building the image
 
 ## Available functionality
+  * [Using the rq_addons container](https://github.com/billmania/roboquest_addons/wiki/Using-the-rq_addons-container)
+  * APRIL tags
 
-  * LiDAR
-  * [APRIL tags](https://github.com/billmania/roboquest_addons/wiki/APRIL_tags)
+    * [Setup for APRIL tags](https://github.com/billmania/roboquest_addons/wiki/Setup-steps-for-APRIL-tags-with-Roboquest)
+    * [Calibrate CSI camera](https://github.com/billmania/roboquest_addons/wiki/Calibrate-CSI-camera-for-APRIL-tags)
+    * [Using APRIL tags](https://github.com/billmania/roboquest_addons/wiki/APRIL_tags)
 
 ## Other wikis
 * [Roboquest releasing and versioning](https://github.com/billmania/roboquest/wiki/roboquest-wiki)
