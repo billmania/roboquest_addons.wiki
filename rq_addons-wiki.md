@@ -1,8 +1,16 @@
 **rq_addons**
 
-Functionality which is not part of the standard RoboQuest application software, but which can be added to it via a third docker image. This has more functionality than [Adding a ROS node to roboquest](https://github.com/billmania/roboquest_ui/wiki/Adding-a-ROS-node-to-Roboquest)
+Functionality which is not part of the standard RoboQuest application software, but which can be added via a third docker image. This has more functionality than [Adding a ROS node to roboquest](https://github.com/billmania/roboquest_ui/wiki/Adding-a-ROS-node-to-Roboquest)
 
 # Theory of Operation
+
+The rq_addons functionality builds upon the existing "base" Roboquest software functionality. It depends on the functionality in the rq_core docker container. In some cases it can function in parallel with the rq_ui functionality, but in other cases it may conflict with some rq_ui functionality. In other words the rq_core container must be running for the rq_addons functionality to be usable. In some cases the rq_ui container must be stopped in order to use the rq_addons functionality.
+
+To fully utilize the rq_addons capabilities, it's necessary to be familiar with each of the following:
+  * docker images and containers
+  * ROS nodes and topics
+  * the Linux operating system and command line
+  * the Python (or C++) programming language
 
 # User guides
 
