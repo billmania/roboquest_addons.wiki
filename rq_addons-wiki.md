@@ -4,6 +4,7 @@ Functionality which is not part of the standard RoboQuest application software, 
 
 # Theory of Operation
 
+# User guides
 
 ## Building the image
 
@@ -15,7 +16,7 @@ Functionality which is not part of the standard RoboQuest application software, 
     * [Calibrate CSI camera](https://github.com/billmania/roboquest_addons/wiki/Calibrate-CSI-camera-for-APRIL-tags)
     * [Using APRIL tags](https://github.com/billmania/roboquest_addons/wiki/APRIL_tags)
 
-## Other wikis
+# Other wikis
 * [Roboquest releasing and versioning](https://github.com/billmania/roboquest/wiki/roboquest-wiki)
 
     Intended for building and releasing the Roboquest software.
@@ -28,7 +29,7 @@ Functionality which is not part of the standard RoboQuest application software, 
 
     User guides for the browser User Interface components.
 
-* [rw_addons](https://github.com/billmania/roboquest_addons/wiki/rq_addons-wiki)
+* [rq_addons](https://github.com/billmania/roboquest_addons/wiki/rq_addons-wiki)
 
     How to add student-written components to the Roboquest software.
 
