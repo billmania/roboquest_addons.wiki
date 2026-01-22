@@ -1,6 +1,6 @@
 **rq_addons**
 
-Functionality which is not part of the standard RoboQuest application software, but which can be added via a third docker image. This has more functionality than [Adding a ROS node to roboquest](https://github.com/billmania/roboquest_ui/wiki/Adding-a-ROS-node-to-Roboquest)
+Functionality which is not part of the standard RoboQuest application software, but which can be added via a third docker image. This has more functionality than [Adding a ROS node to roboquest](https://github.com/billmania/roboquest_ui/wiki/Adding-a-ROS-node-to-Roboquest), by enabling more complex applications.
 
 # Theory of Operation
 
