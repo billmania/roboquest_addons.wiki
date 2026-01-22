@@ -2,6 +2,9 @@
 
 Functionality which is not part of the standard RoboQuest application software, but which can be added to it via a third docker image. This has more functionality than [Adding a ROS node to roboquest](https://github.com/billmania/roboquest_ui/wiki/Adding-a-ROS-node-to-Roboquest)
 
+# Theory of Operation
+
+
 ## Building the image
 
 ## Available functionality
