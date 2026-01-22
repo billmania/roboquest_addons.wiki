@@ -21,7 +21,6 @@ To fully utilize the rq_addons capabilities, it's necessary to be familiar with 
   * APRIL tags
 
     * [Setup for APRIL tags](https://github.com/billmania/roboquest_addons/wiki/Setup-steps-for-APRIL-tags-with-Roboquest)
-    * [Calibrate CSI camera](https://github.com/billmania/roboquest_addons/wiki/Calibrate-CSI-camera-for-APRIL-tags)
     * [Using APRIL tags](https://github.com/billmania/roboquest_addons/wiki/APRIL_tags)
 
 # Other wikis
