@@ -1,4 +1,4 @@
-# Building and adding the rq_addons container
+# Building and running the rq_addons container
 
 This procedure requires updater.py v18 and rq_core v24.1.
 
