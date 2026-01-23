@@ -62,12 +62,17 @@ Start the rq_addons container manually
 /root/ros2ws/src/roboquest_addons/scripts/dstart.sh rq_addons
 source /usr/src/venv/bin/activate
 source /opt/ros/humble/setup.bash
+```
+
+If there is an MLX90614 I2C temperature sensor hardware component connected to your robot, you can use the Roboquest browser UI to verify MLX90614 temperature data is available.
+
+```
 cd /usr/src/roboquest_addons/roboquest_addons
 chmod +x MLX90614_node.py
 ./MLX90614_node.py
 ```
 
-Use the Roboquest browser UI to verify MLX90614 temperature data is available.
+
 
 Terminate the MLX90614_node and the rq_addons container
 
