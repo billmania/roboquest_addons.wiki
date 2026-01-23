@@ -18,12 +18,5 @@ If the ov5647 device tree overlay file isn't loaded, check /boot/config.txt:
 ```
 camera_auto_detect=1
 ```
-
-# Stop roboquest-updater.service
-These steps are required each time after the robot is restarted. The Roboquest browser UI will be unavailable until the robot is restarted. 
-```
-# ssh to the robot
-sudo systemctl stop roboquest-updater.service
-```
 # Calibrate the camera
 See the separate [calibration page](https://github.com/billmania/roboquest_addons/wiki/Calibrate-CSI-camera-for-APRIL-tags).
