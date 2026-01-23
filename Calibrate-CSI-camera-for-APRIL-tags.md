@@ -92,7 +92,7 @@ Ctl-C
 ros2 \
     run camera_calibration cameracalibrator \
     --no-service-check \
-    -c <CAMERA_NAME> \
+    -c arducam \
     -p chessboard \
     --size <ROWS>x<COLUMNS> \
     --square <SIZE_IN_M> \
