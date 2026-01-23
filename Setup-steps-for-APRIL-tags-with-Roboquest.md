@@ -1,6 +1,8 @@
 # Connect a camera
 The camera must be a CSI-connected ArduCam 5MP. Disconnect all other cameras.
 ```
+# ssh to the robot as the roboquest user
+
 sudo -i
 
 # to list USB cameras (and make sure there aren't any connected)
