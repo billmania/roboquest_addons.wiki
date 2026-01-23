@@ -99,7 +99,13 @@ docker run -d --rm \
 docker container ls
 # one container, named **rq_core_25.1rc3** should be running
 
-docker run -it --rm --privileged --network host --ipc host --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" -v /opt/persist/tags:/opt/persist/tags --name rq_autonomy_demo registry.q4excellence.com:5678/rq_autonomy_demo_4rc1
+docker run -it --rm --privileged \
+    --network host \
+    --ipc host \
+    --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
+    -v /opt/persist/tags:/opt/persist/tags \
+    --name rq_autonomy_demo \
+    registry.q4excellence.com:5678/rq_autonomy_demo_4rc1
 ```
 6. check the log output in the terminal
 It should look something like the following:
