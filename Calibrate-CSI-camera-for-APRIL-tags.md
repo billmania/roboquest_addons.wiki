@@ -1,9 +1,16 @@
 # Camera calibration
 This step requires a calibration pattern and some additional software. The rq_core image contains a default calibration file for the CSI Arducam camera but, since each camera is slightly different, the default calibration will result in reduced accuracy for range calculations.
 ## Setup GUI access
-This procedure uses a ROS GUI application. Therefore, you'll need an X server to display the calibration application. The simplest method is to use the [Roboquest Troubleshooting Terminal](https://github.com/billmania/roboquest_core/wiki/Terminal-for-troubleshooting) for executing the calibration application. This document describes that method.
+This procedure uses a ROS GUI application. Therefore, you'll need an X server to display the calibration application. The simplest method is to use the [Roboquest Troubleshooting Terminal](https://github.com/billmania/roboquest_core/wiki/Terminal-for-troubleshooting) for executing the calibration application. This document assumes you're using the Troubleshooting Terminal.
 
 ## Print the calibration chess board
+This checkerboard configuration can be printed by a laser printer (not an inkjet) on an 11x17 sheet of white paper. Glue the printed sheet onto a flat piece of posterboard.
+  * Use [https://calib.io/pages/camera-calibration-pattern-generator](calib.io) to generate a calibration checkerboard
+    * Checkerboard type
+    * 340mm wide
+    * 283mm high
+    * 8 rows and 10 columns
+    * 33 mm checker width
 
 ## Setup to stream camera frames on the robot
 
