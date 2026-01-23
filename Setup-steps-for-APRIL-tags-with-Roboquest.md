@@ -37,8 +37,9 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/[/@ ]/_/g' \
         -e 's/$/_1280x1024/'
 
-# This camera resolution is a problem, because the ArduCam v2 doesn't support it.
-# Use 1296x972 at 43 FPS instead.
+# There's a possible issue here with resolution because probing the ov5647 ArduCam
+# does not show it capable of 1280x1024. However, configuring it as YUYV 1280x1024
+# doesn't report any error.
 ```
 
 The output must look like:
