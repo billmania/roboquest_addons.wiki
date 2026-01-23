@@ -69,7 +69,7 @@ six
 # retrieve the docker images
 1. ssh to the robot
 2. docker pull registry.q4excellence.com:5678/rq_autonomy_demo_4rc1
-3. docker pull registry.q4excellence.com:5678/rq_core_25.1rc2
+3. docker pull registry.q4excellence.com:5678/rq_core_25.1rc3
 4. retrieve the ROS_DOMAIN_ID from the updater log and set the environment variable
 ```
 grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/'
