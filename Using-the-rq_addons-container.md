@@ -64,7 +64,7 @@ source /usr/src/venv/bin/activate
 source /opt/ros/humble/setup.bash
 ```
 
-If there is an MLX90614 I2C temperature sensor hardware component connected to your robot, you can use the Roboquest browser UI to verify MLX90614 temperature data is available.
+If there is an MLX90614 I2C temperature sensor hardware component connected to your robot, you can use the Roboquest browser UI to verify MLX90614 temperature data is available. See the [rq_core wiki pages](https://github.com/billmania/roboquest_core/wiki/rq_core-wiki) for details on connecting the sensor.
 
 ```
 cd /usr/src/roboquest_addons/roboquest_addons
