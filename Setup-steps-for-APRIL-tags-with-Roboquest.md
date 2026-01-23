@@ -27,22 +27,3 @@ sudo systemctl stop roboquest-updater.service
 ```
 # Calibrate the camera
 See the separate [calibration page](https://github.com/billmania/roboquest_addons/wiki/Calibrate-CSI-camera-for-APRIL-tags).
-# Find camera device name
-This step verifies a CSI camera is connected. It also provides information which will be useful when troubleshooting.
-```
-sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
-   sed \
-        -e 's/^0 : ov5647 /ov5647 /' \
-        -e 's/\[.*\]//' \
-        -e 's/[()]//g' \
-        -e 's/  / /g' \
-        -e 's/[/@ ]/_/g' \
-        -e 's/$/_1280x1024/'
-
-# There's a possible issue here with resolution because probing the ov5647 ArduCam
-# does not show it capable of 1280x1024. However, configuring it as YUYV 1280x1024
-# doesn't report any error.
-```
-
-The output must look like:
-**ov5647__base_soc_i2c0mux_i2c_1_ov5647_36_1280x1024**
