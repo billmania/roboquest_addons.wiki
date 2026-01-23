@@ -14,10 +14,8 @@ To fully utilize the rq_addons capabilities, it's necessary to be familiar with 
 
 # User guides
 
-## Building the image
-
 ## Available functionality
-  * [Using the rq_addons container](https://github.com/billmania/roboquest_addons/wiki/Using-the-rq_addons-container)
+  * [Building and using the rq_addons container](https://github.com/billmania/roboquest_addons/wiki/Using-the-rq_addons-container)
   * APRIL tags
 
     * [Setup for APRIL tags](https://github.com/billmania/roboquest_addons/wiki/Setup-steps-for-APRIL-tags-with-Roboquest)
