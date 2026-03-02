@@ -30,5 +30,25 @@ docker run -d --rm \
         --name rq_core_25.1rc3 \
         "registry.q4excellence.com:5678/rq_core_25.1rc3"
 ```
-  * adjust parameters for rq_addons_4rc2
   * start rq_addons_4rc2
+```
+export RPLIDAR_DEVICE="/dev/ttyUSB0"
+
+docker run -it --rm \
+        --privileged \
+        --network host \
+        --ipc host \
+        --env "ROS_DOMAIN_ID=44" \
+        --device /dev/i2c-6:/dev/i2c-6 \
+        --device ${RPLIDAR_DEVICE}:/dev/ttyUSB0 \
+        -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+        -v /dev/shm:/dev/shm \
+        -v /var/run/dbus:/var/run/dbus \
+        -v /run/udev:/run/udev \
+        -v /opt/persist:${PERSIST_DIR} \
+        -v ros_logs:/root/.ros/log \
+        --name rq_addons_4rc2 \
+        "registry.q4excellence.com:5678/rq_addons_4rc2"
+```
+  * adjust parameters for rq_addons_4rc2
+
