@@ -17,7 +17,7 @@ docker run -d --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=##" \
+        --env "ROS_DOMAIN_ID=44" \
         --device /dev/gpiomem:/dev/gpiomem \
         --device /dev/i2c-1:/dev/i2c-1 \
         --device /dev/i2c-6:/dev/i2c-6 \
@@ -30,6 +30,7 @@ docker run -d --rm \
         --name rq_core_25.1rc3 \
         "registry.q4excellence.com:5678/rq_core_25.1rc3"
 ```
+  * create /opt/persist/tags/waypoints.txt
   * start rq_addons_4rc2
 ```
 export RPLIDAR_DEVICE="/dev/ttyUSB0"
@@ -51,7 +52,8 @@ docker run -it --rm \
         --name rq_addons_4rc2 \
         "registry.q4excellence.com:5678/rq_addons_4rc2"
 ```
-  * create /opt/persist/tags/waypoints.txt
-  * adjust parameters for rq_addons_4rc2
+
+  * adjust parameters in src/roboquest_addons/scripts/autonomy_demo.sh
+  * execute src/roboquest_addons/scripts/autonomy_demo.sh
   
 
