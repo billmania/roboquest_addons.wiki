@@ -5,5 +5,25 @@
 ## Startup
   * sudo systemctl stop roboquest-updater.service
   * start rq_core_25.1rc3
+```
+PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
+
+docker run -d --rm \
+        --privileged \
+        --network host \
+        --ipc host \
+        --env "ROS_DOMAIN_ID=##" \
+        --device /dev/gpiomem:/dev/gpiomem \
+        --device /dev/i2c-1:/dev/i2c-1 \
+        --device /dev/i2c-6:/dev/i2c-6 \
+        --device /dev/ttyS0:/dev/ttyS0 \
+        -v /dev/shm:/dev/shm \
+        -v /var/run/dbus:/var/run/dbus \
+        -v /run/udev:/run/udev \
+        -v /opt/persist:${PERSIST_DIR} \
+        -v ros_logs:/root/.ros/log \
+        --name rq_core_25.1rc3 \
+        "registry.q4excellence.com:5678/rq_core_25.1rc3"
+```
   * adjust parameters for rq_addons_4rc2
   * start rq_addons_4rc2
