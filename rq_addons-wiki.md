@@ -20,6 +20,8 @@ To fully utilize the rq_addons capabilities, it's necessary to be familiar with 
 
     * [Setup for APRIL tags](https://github.com/billmania/roboquest_addons/wiki/Setup-steps-for-APRIL-tags-with-Roboquest)
     * [Using APRIL tags](https://github.com/billmania/roboquest_addons/wiki/APRIL_tags)
+  * APRIL tags and LiDAR
+    * [Demonstration of APRIL tag and LiDAR functionality](https://github.com/billmania/roboquest_addons/wiki/APRIL_and_LiDAR)
 
 # Other wikis
 * [Roboquest releasing and versioning](https://github.com/billmania/roboquest/wiki/roboquest-wiki)
