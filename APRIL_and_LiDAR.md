@@ -33,6 +33,7 @@ docker run -d --rm \
   * start rq_addons_4rc2
 ```
 export RPLIDAR_DEVICE="/dev/ttyUSB0"
+export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_addons/share/roboquest_addons/persist"
 
 docker run -it --rm \
         --privileged \
@@ -50,5 +51,7 @@ docker run -it --rm \
         --name rq_addons_4rc2 \
         "registry.q4excellence.com:5678/rq_addons_4rc2"
 ```
+  * create /opt/persist/tags/waypoints.txt
   * adjust parameters for rq_addons_4rc2
+  
 
