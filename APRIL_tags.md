@@ -7,7 +7,7 @@ Each ArduCam must be calibrated at least once.
 [Calibration procedure](https://github.com/billmania/roboquest_addons/wiki/Setup-steps-for-APRIL-tags-with-Roboquest) 
 
 ## Print the APRIL tag(s)
-Tags must be from the 36h11 family. Tags 583, 584, 585, and 586 are supported by this demonstration version of the software. The tags can be retrieved from [Roboquest APRIL tags](https://github.com/billmania/roboquest_addons/tree/11-calculate-the-accurate-range-and-bearing-of-a-detected-april-tag-and-turn-the-robot/tags). Use a laser printer and print each image at 100%. The first two must be 10.2 cm on a side and the second two must be 15.2 cm on a side.
+Tags must be from the 36h11 family. Tags 583, 584, 585, and 586 are supported by this demonstration version of the software. The tags can be retrieved from [Roboquest APRIL tags](https://github.com/billmania/roboquest_addons/tree/main/tags). Use a laser printer and print each image at 100%. The first two must be 10.2 cm on a side and the second two must be 15.2 cm on a side.
 
 ## Define a path for the robot
 
