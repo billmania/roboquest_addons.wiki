@@ -11,7 +11,7 @@ grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
   * start rq_core_25.1rc3
     * replace ## below with the ROS_DOMAIN_ID
 ```
-PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
+export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
 
 docker run -d --rm \
         --privileged \
