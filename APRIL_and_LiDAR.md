@@ -2,12 +2,14 @@
 ## Software requirements
   * registry.q4excellence.com:5678/rq_core_25.1rc3
   * registry.q4excellence.com:5678/rq_addons_4rc2
-## Startup
+## Start rq_core
+  * ssh to the robot as the user roboquest
   * sudo systemctl stop roboquest-updater.service
   * get ROS_DOMAIN_ID
 ```
 grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
 ```
+  * create /opt/persist/tags/waypoints.txt
   * start rq_core_25.1rc3
     * replace ## below with the ROS_DOMAIN_ID
 ```
@@ -30,8 +32,8 @@ docker run -d --rm \
         --name rq_core_25.1rc3 \
         "registry.q4excellence.com:5678/rq_core_25.1rc3"
 ```
-  * create /opt/persist/tags/waypoints.txt
-  * start rq_addons_4rc2
+
+## start rq_addons
 ```
 export RPLIDAR_DEVICE="/dev/ttyUSB0"
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_addons/share/roboquest_addons/persist"
