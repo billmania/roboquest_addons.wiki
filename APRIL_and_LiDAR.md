@@ -72,6 +72,10 @@ docker run -it --rm \
 ```
   * you're now in the rq_addons docker container
   * adjust parameters in src/roboquest_addons/scripts/autonomy_demo.sh
+For example, add the following settings to autonomy_demo.launch.py
+```
+obstacle_close_enough:=0.2 tag_close_enough:=0.22 move_speed:=0.5
+```
 ```
 # default values
 turn_speed = 0.5
