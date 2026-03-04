@@ -72,6 +72,26 @@ docker run -it --rm \
 ```
   * you're now in the rq_addons docker container
   * adjust parameters in src/roboquest_addons/scripts/autonomy_demo.sh
+```
+# default values
+turn_speed = 0.5
+move_speed = 0.1 
+move_period = 0.1
+max_search_time = 12.0
+max_tag_distance_m = 5.0
+max_tag_bearing_rad = 0.7854
+max_tag_lost_s = 0.5
+obstacle_close_enough = 0.3
+ignore_ranges = 1
+mean_ranges = 3
+tag_trans_trim = 0.0
+tag_trans_factor = 1.0
+tag_close_enough = 0.6
+avoidance_dist_m = 0.6
+avoidance_cycles = 10
+ahead_angle_deg = 10
+side_angle_deg = 20
+```
   * verify the camera
 ```
 source /opt/ros/humble/setup.bash
