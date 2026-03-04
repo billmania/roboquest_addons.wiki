@@ -4,12 +4,12 @@
   * registry.q4excellence.com:5678/rq_addons_4rc2
 ## Start rq_core
   * ssh to the robot as the user roboquest
+  * create /opt/persist/tags/waypoints.txt
   * sudo systemctl stop roboquest-updater.service
   * get ROS_DOMAIN_ID
 ```
 grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
 ```
-  * create /opt/persist/tags/waypoints.txt
   * start rq_core_25.1rc3
     * replace ## below with the ROS_DOMAIN_ID
 ```
@@ -31,6 +31,17 @@ docker run -d --rm \
         -v ros_logs:/root/.ros/log \
         --name rq_core_25.1rc3 \
         "registry.q4excellence.com:5678/rq_core_25.1rc3"
+```
+  * verify camera and waypoints
+```
+docker exec -it rq_core_25.1rc3 /bin/bash
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+ros2 topic list
+ros2 topic hz /rq_camera_node0/image_raw
+
+cat /usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist/tags/waypoints.txt
 ```
 
 ## start rq_addons
