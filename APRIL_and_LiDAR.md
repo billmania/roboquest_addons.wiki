@@ -4,6 +4,10 @@
   * registry.q4excellence.com:5678/rq_addons_4rc2
 ## Start rq_core
   * ssh to the robot as the user roboquest
+  * become the super user
+```
+sudo -i
+```
   * create /opt/persist/tags/waypoints.txt
   * sudo systemctl stop roboquest-updater.service
   * get ROS_DOMAIN_ID
