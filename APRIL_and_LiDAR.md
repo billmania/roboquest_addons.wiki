@@ -42,6 +42,7 @@ ros2 topic list
 ros2 topic hz /rq_camera_node0/image_raw
 
 cat /usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist/tags/waypoints.txt
+exit
 ```
 
 ## start rq_addons
@@ -53,7 +54,7 @@ docker run -it --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=44" \
+        --env "ROS_DOMAIN_ID=72" \
         --device /dev/i2c-6:/dev/i2c-6 \
         --device ${RPLIDAR_DEVICE}:/dev/ttyUSB0 \
         -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
