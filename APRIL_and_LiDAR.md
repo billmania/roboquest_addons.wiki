@@ -48,6 +48,15 @@ ros2 topic hz /rq_camera_node0/image_raw
 cat /usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist/tags/waypoints.txt
 exit
 ```
+## show camera frames
+  * as the roboquest user on the RQ-Terminal
+```
+source /opt/ros/humble/setup.bash ; ROS_DOMAIN_ID=72 ros2 run rqt_image_view rqt_image_view
+```
+  * and remotely
+```
+ssh -p 2468 -X roboquest@<RQ-Term IP> "source /opt/ros/humble/setup.bash ; ROS_DOMAIN_ID=72 ros2 run rqt_image_view rqt_image_view"
+```
 
 ## start rq_addons
 ```
