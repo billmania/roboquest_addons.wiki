@@ -68,6 +68,10 @@ docker run -it --rm \
 ```
 
   * adjust parameters in src/roboquest_addons/scripts/autonomy_demo.sh
+  * verify waypoints
+```
+cat /usr/src/ros2ws/install/roboquest_addons/share/roboquest_addons/persist/tags/waypoints.txt
+```
   * execute src/roboquest_addons/scripts/autonomy_demo.sh
   
 
