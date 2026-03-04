@@ -66,12 +66,24 @@ docker run -it --rm \
         --name rq_addons_4rc2 \
         "registry.q4excellence.com:5678/rq_addons_4rc2"
 ```
-
+  * you're now in the rq_addons docker container
   * adjust parameters in src/roboquest_addons/scripts/autonomy_demo.sh
+  * verify the camera
+```
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+ros2 topic hz /rq_camera_node0/image_raw
+```
   * verify waypoints
 ```
 cat /usr/src/ros2ws/install/roboquest_addons/share/roboquest_addons/persist/tags/waypoints.txt
 ```
-  * execute src/roboquest_addons/scripts/autonomy_demo.sh
+  * run the demo
+```
+src/roboquest_addons/scripts/autonomy_demo.sh
+Ctl-C
+exit
+```
   
 
