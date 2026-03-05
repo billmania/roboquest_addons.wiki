@@ -51,7 +51,7 @@ exit
 ## show camera frames
   * as the roboquest user on the RQ-Terminal
 ```
-source /opt/ros/humble/setup.bash ; ROS_DOMAIN_ID=72 ros2 run rqt_image_view rqt_image_view
+source /opt/ros/humble/setup.bash ; ROS_DOMAIN_ID=72 ros2 run rqt_image_view rqt_image_view _image_transport:=compressed
 ```
   * and remotely
 ```
