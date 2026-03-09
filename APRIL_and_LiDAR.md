@@ -87,20 +87,19 @@ obstacle_close_enough:=0.2 tag_close_enough:=0.22 move_speed:=0.5
 ```
 ```
 # default values
-turn_speed = 0.5  # radians per second
-move_speed = 0.1  # meters per second
+turn_speed = 0.6  # radians per second
+move_speed = 0.2  # meters per second
 move_period = 0.1  # 1/move_period = Hertz for commanding motion
 max_search_time = 12.0  # max seconds to search for current tag
 max_tag_distance_m = 5.0  # ignore tags reported more than this far away
 max_tag_bearing_rad = 0.7854  # ignore tags more than this many radians off dead ahead
 max_tag_lost_s = 0.5  # after a tag was found, if tag isn't seen for this many seconds, search again
-obstacle_close_enough = 0.3  # robot no closer to anything than this many meters
+obstacle_close_enough = 0.2  # robot no closer to anything than this many meters
 ignore_ranges = 1  # sorted LiDAR points to ignore
 mean_ranges = 3  # then average this many sorted LiDAR points
 tag_trans_trim = 0.0  # add this many meters to range of tag
 tag_trans_factor = 1.0  # multiply range of tag by this constant
-tag_close_enough = 0.6  # at this distance to tag, it has been "touched"
-avoidance_dist_m = 0.6  # not used
+tag_close_enough = 0.5  # at this distance to tag, it has been "touched"
 avoidance_cycles = 10  # travel this many cycle forward to get away from obstacle
 ahead_angle_deg = 10  # ahead obstacles are within this many degress of dead ahead
 side_angle_deg = 20  # side obstacles are up to this many degrees off of ahead
