@@ -49,6 +49,9 @@ cat /usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist/tags/way
 exit
 ```
 ## show camera frames
+
+For this procedure to work, network connectivity must exist between the RQ Terminal and the robot. If these commands don't work, verify connectivity using the [Multiple host communication](https://github.com/billmania/roboquest_core/wiki/Multiple-host-communication) troubleshooting procedure.
+
   * as the roboquest user on the RQ-Terminal
 ```
 source /opt/ros/humble/setup.bash ; ROS_DOMAIN_ID=72 ros2 run rqt_image_view rqt_image_view --ros-args --remap _image_transport:=compressed
