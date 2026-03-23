@@ -33,10 +33,7 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/[()]//g' \
         -e 's/  / /g' \
         -e 's/[/@ ]/_/g' \
-        -e 's/$/_1280x1024/'
-
-# There's probably an issue with the resolution 1280x1024, because that's not supported
-# on the ArduCam v2 CSI camera. The closest is 1296x972 at 43 FPS
+        -e 's/$/_1296x972/'
 ```
 5. start the rq_core container
 ```
