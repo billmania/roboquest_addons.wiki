@@ -33,7 +33,7 @@ sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
         -e 's/[()]//g' \
         -e 's/  / /g' \
         -e 's/[/@ ]/_/g' \
-        -e 's/$/_1296x972/'
+        -e 's/$/_640x480/'
 ```
 5. start the rq_core container
 ```
