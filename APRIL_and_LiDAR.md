@@ -70,7 +70,7 @@ docker run -it --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=72" \
+        --env "ROS_DOMAIN_ID=44" \
         --device /dev/i2c-6:/dev/i2c-6 \
         --device ${RPLIDAR_DEVICE}:/dev/ttyUSB0 \
         -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
