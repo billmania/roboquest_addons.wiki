@@ -19,4 +19,27 @@ docker build -t rpi-image-gen -f Dockerfile.rpi-image-gen .
 * rpi-imager
 # Creating Roboquest images
 ## The workflow
-1. step one
+* Start the rpi-image-gen container
+```
+docker run \
+    -it \
+    --rm \
+    --privileged \
+    --network host \
+    --ipc host \
+    --name rpi-image-gen \
+    -v rpi-image-gen:/opt/rpi-image-gen/work \
+    rpi-image-gen
+```
+* Build the Roboquest microSD image
+```
+./rpi-image-gen build \
+    -S ./rq-lidar-april \
+    -c rq-lidar-april/config/rq-lidar-april.yaml
+```
+* Write the image to the microSD
+
+This step is done outside of the rpi-image-gen container.
+```
+sudo rpi-imager --cli rq-lidar-april.img /dev/mmcblk1
+```
