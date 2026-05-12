@@ -7,6 +7,15 @@
 * docker server
   * `curl -sSL https://get.docker.com | sh`
 * rpi-image-gen docker image
+```
+install -d --owner roboquest /root/projects
+install -d --owner roboquest /root/projects/src
+cd /root/projects/src
+git clone https://github.com/billmania/roboquest_addons.git
+cd /root/projects/
+curl -sSl -o ./Dockerfile.rpi-image-gen https://raw.githubusercontent.com/billmania/roboquest/refs/heads/main/ros2ws/Dockerfile.rpi-image-gen
+docker build -t rpi-image-gen -f Dockerfile.rpi-image-gen .
+```
 * rpi-imager
 # Creating Roboquest images
 ## The workflow
