@@ -1,6 +1,13 @@
 # Setup a machine for rpi-image-gen
 ## Hardware
+* am arm64 host with an 64-bit Linux operating system
+* high-performance file storage (USB 3.X SSD or fixed disk)
+* high-performance microSD card reader/writer
 ## Software
+* docker server
+  * `curl -sSL https://get.docker.com | sh`
+* rpi-image-gen docker image
+* rpi-imager
 # Creating Roboquest images
 ## The workflow
-## The steps
+1. step one
