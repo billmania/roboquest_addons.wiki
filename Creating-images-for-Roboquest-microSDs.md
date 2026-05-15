@@ -1,6 +1,6 @@
 # Setup a machine for rpi-image-gen
 ## Hardware
-* am arm64 host with an 64-bit Linux operating system
+* an arm64 host with a 64-bit Linux operating system
 * high-performance file storage (USB 3.X SSD or fixed disk)
 * high-performance microSD card reader/writer
 ## Software
