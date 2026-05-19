@@ -14,10 +14,6 @@ cd /root/projects/
 wget https://github.com/billmania/roboquest/raw/refs/heads/main/ros2ws/Dockerfile.rpi-image-gen
 docker build -t rpi-image-gen -f Dockerfile.rpi-image-gen .
 ```
-* rpi-imager
-```
-sudo apt install rpi-imager
-```
 
 # Creating Roboquest images
 ## The workflow
