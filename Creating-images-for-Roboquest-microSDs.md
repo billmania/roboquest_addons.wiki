@@ -9,7 +9,6 @@
 * rpi-image-gen docker image
 ```
 install -d --owner roboquest /root/projects
-install -d --owner roboquest /root/projects/src
 
 cd /root/projects/
 wget https://github.com/billmania/roboquest/raw/refs/heads/main/ros2ws/Dockerfile.rpi-image-gen
