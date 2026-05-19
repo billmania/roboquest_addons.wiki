@@ -40,5 +40,5 @@ cd /opt/rpi-image-gen
 
 This step is done outside of the rpi-image-gen container.
 ```
-sudo rpi-imager --cli rq-lidar-april.img /dev/mmcblk1
+sudo rpi-imager --cli rq-lidar-april.img <MICROSD_DEVICE>
 ```
