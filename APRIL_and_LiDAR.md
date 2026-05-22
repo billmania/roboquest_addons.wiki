@@ -1,7 +1,8 @@
 # Demonstration with APRIL tag and LiDAR functionality
 ## Software requirements
-  * registry.q4excellence.com:5678/rq_core_25.1rc3
-  * registry.q4excellence.com:5678/rq_addons_4rc2
+  * the rpi-image-gen rq-lidar-april image
+  * rq_core_25.1rc3
+  * rq_addons_4rc2
 ## Start rq_core
   * ssh to the robot as the user roboquest
   * become the super user
