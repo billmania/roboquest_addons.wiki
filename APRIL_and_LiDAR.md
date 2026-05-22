@@ -68,7 +68,7 @@ docker run -it --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=44" \
+        --env "ROS_DOMAIN_ID=##" \
         --device /dev/i2c-6:/dev/i2c-6 \
         --device ${RPLIDAR_DEVICE}:/dev/ttyUSB0 \
         -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
@@ -78,7 +78,7 @@ docker run -it --rm \
         -v /opt/persist:${PERSIST_DIR} \
         -v ros_logs:/root/.ros/log \
         --name rq_addons_4rc2 \
-        "registry.q4excellence.com:5678/rq_addons_4rc2"
+        "rq_addons_4rc2"
 ```
   * you're now in the rq_addons docker container
 
