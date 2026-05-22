@@ -25,7 +25,7 @@ docker run -d --rm \
         --device /dev/gpiomem:/dev/gpiomem \
         --device /dev/i2c-1:/dev/i2c-1 \
         --device /dev/i2c-6:/dev/i2c-6 \
-        --device /dev/ttyAMA1:/dev/ttyAMA1 \
+        --device /dev/ttyAMA3:/dev/ttyAMA1 \
         -v /dev/shm:/dev/shm \
         -v /var/run/dbus:/var/run/dbus \
         -v /run/udev:/run/udev \
