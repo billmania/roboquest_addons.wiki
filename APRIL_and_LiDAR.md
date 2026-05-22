@@ -11,10 +11,7 @@ sudo -i
 ```
   * create /opt/persist/tags/waypoints.txt
   * sudo systemctl stop roboquest-updater.service
-  * get ROS_DOMAIN_ID
-```
-grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1
-```
+  * choose a ROS_DOMAIN_ID
   * start rq_core_25.1rc3
     * replace ## below with the ROS_DOMAIN_ID
 ```
@@ -24,7 +21,7 @@ docker run -d --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=44" \
+        --env "ROS_DOMAIN_ID=##" \
         --device /dev/gpiomem:/dev/gpiomem \
         --device /dev/i2c-1:/dev/i2c-1 \
         --device /dev/i2c-6:/dev/i2c-6 \
@@ -35,7 +32,7 @@ docker run -d --rm \
         -v /opt/persist:${PERSIST_DIR} \
         -v ros_logs:/root/.ros/log \
         --name rq_core_25.1rc3 \
-        "registry.q4excellence.com:5678/rq_core_25.1rc3"
+        "rq_core_25.1rc3"
 ```
   * verify camera and waypoints
 ```
