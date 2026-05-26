@@ -10,8 +10,13 @@
 sudo -i
 ```
   * create /opt/persist/tags/waypoints.txt
-  * sudo systemctl stop roboquest-updater.service
-  * choose a ROS_DOMAIN_ID
+  * choose a unique two digit ROS_DOMAIN_ID
+  * build rq_core_25.1rc3
+```
+retrieve the Dockerfile
+clone the rq_core repository
+build the rq_core image
+```
   * start rq_core_25.1rc3
     * replace ## below with the ROS_DOMAIN_ID
 ```
