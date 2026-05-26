@@ -3,16 +3,14 @@
   * the rpi-image-gen rq-lidar-april image
   * rq_core_25.1rc3
   * rq_addons_4rc2
-## Start rq_core
+## Build and start rq_core
   * ssh to the robot as the user roboquest
-  * become the super user
-```
-sudo -i
-```
   * create /opt/persist/tags/waypoints.txt
   * choose a unique two digit ROS_DOMAIN_ID
   * build rq_core_25.1rc3
 ```
+sudo -i
+
 cd /opt/projects/roboquest/ros2ws
 wget https://github.com/billmania/roboquest/raw/refs/heads/main/ros2ws/Dockerfile.roboquest_core
 cd /opt/projects/roboquest/ros2ws/src
@@ -68,7 +66,19 @@ source /opt/ros/humble/setup.bash ; ROS_DOMAIN_ID=72 ros2 run rqt_image_view rqt
 ssh -p 2468 -X roboquest@<RQ-Term IP> "source /opt/ros/humble/setup.bash ; ROS_DOMAIN_ID=72 ros2 run rqt_image_view rqt_image_view"
 ```
 
-## start rq_addons
+## Build and start rq_addons
+```
+sudo -i
+
+cd /opt/projects/roboquest/ros2ws
+wget https://github.com/billmania/roboquest/raw/refs/heads/main/ros2ws/Dockerfile.roboquest_addons
+cd /opt/projects/roboquest/ros2ws/src
+git clone https://github.com/billmania/roboquest_addons.git
+
+cd /opt/projects/roboquest/ros2ws
+docker build -t rq_addons_4rc2 -f Dockerfile.roboquest_addons .
+```
+
 ```
 export RPLIDAR_DEVICE="/dev/ttyUSB0"
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_addons/share/roboquest_addons/persist"
