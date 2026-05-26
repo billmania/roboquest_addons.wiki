@@ -13,9 +13,13 @@ sudo -i
   * choose a unique two digit ROS_DOMAIN_ID
   * build rq_core_25.1rc3
 ```
-retrieve the Dockerfile
-clone the rq_core repository
-build the rq_core image
+cd /opt/projects/roboquest/ros2ws
+wget https://github.com/billmania/roboquest/raw/refs/heads/main/ros2ws/Dockerfile.roboquest_core
+cd /opt/projects/roboquest/ros2ws/src
+git clone --branch 116-add-configuration-for-csi-arducam https://github.com/billmania/roboquest_core.git
+git clone https://github.com/billmania/rq_msgs.git
+cd /opt/projects/roboquest/ros2ws
+docker build -t rq_core_25.1rc3 -f Dockerfile.roboquest_core .
 ```
   * start rq_core_25.1rc3
     * replace ## below with the ROS_DOMAIN_ID
