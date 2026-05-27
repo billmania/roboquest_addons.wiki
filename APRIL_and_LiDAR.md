@@ -67,6 +67,7 @@ ssh -p 2468 -X roboquest@<RQ-Term IP> "source /opt/ros/humble/setup.bash ; ROS_D
 ```
 
 ## Build and start rq_addons
+### build rq_addons
 ```
 sudo -i
 
@@ -78,7 +79,7 @@ git clone https://github.com/billmania/roboquest_addons.git
 cd /opt/projects/roboquest/ros2ws
 docker build -t rq_addons_4rc2 -f Dockerfile.roboquest_addons .
 ```
-
+### start rq_addons
 ```
 export RPLIDAR_DEVICE="/dev/ttyUSB0"
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_addons/share/roboquest_addons/persist"
