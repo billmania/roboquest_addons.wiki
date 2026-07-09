@@ -91,7 +91,6 @@ docker run -it --rm \
         --env "ROS_DOMAIN_ID=##" \
         --device /dev/i2c-6:/dev/i2c-6 \
         --device ${RPLIDAR_DEVICE}:/dev/ttyUSB0 \
-        -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
         -v /dev/shm:/dev/shm \
         -v /var/run/dbus:/var/run/dbus \
         -v /run/udev:/run/udev \
