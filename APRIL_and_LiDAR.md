@@ -89,7 +89,6 @@ docker run -it --rm \
         --network host \
         --ipc host \
         --env "ROS_DOMAIN_ID=99" \
-        --device /dev/i2c-1:/dev/i2c-1 \
         --device /dev/i2c-6:/dev/i2c-6 \
         --device ${RPLIDAR_DEVICE}:/dev/ttyUSB0 \
         -v /dev/shm:/dev/shm \
