@@ -28,7 +28,7 @@ docker run -d --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=##" \
+        --env "ROS_DOMAIN_ID=99" \
         --device /dev/gpiomem:/dev/gpiomem \
         --device /dev/i2c-1:/dev/i2c-1 \
         --device /dev/i2c-6:/dev/i2c-6 \
@@ -88,7 +88,8 @@ docker run -it --rm \
         --privileged \
         --network host \
         --ipc host \
-        --env "ROS_DOMAIN_ID=##" \
+        --env "ROS_DOMAIN_ID=99" \
+        --device /dev/i2c-1:/dev/i2c-1 \
         --device /dev/i2c-6:/dev/i2c-6 \
         --device ${RPLIDAR_DEVICE}:/dev/ttyUSB0 \
         -v /dev/shm:/dev/shm \
