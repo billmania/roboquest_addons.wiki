@@ -31,7 +31,6 @@ docker run \
 ```
 * Build the Roboquest microSD image
 ```
-cd /opt/rpi-image-gen
 ./rpi-image-gen build \
     -S ./rq-lidar-april \
     -c rq-lidar-april/config/rq-lidar-april.yaml
