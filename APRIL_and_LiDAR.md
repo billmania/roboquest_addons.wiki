@@ -1,4 +1,9 @@
 # Demonstration with APRIL tag and LiDAR functionality
+
+This is a detailed description of each of the individual pieces of the demonstration. Following this procedure will give you a reasonable understanding of everything required and how the demonstration might be customized.
+
+For a single command to run the demonstration, see [One command demo](url)
+
 ## Software requirements
   * the rpi-image-gen rq-lidar-april image
   * rq_core_25.1rc3
