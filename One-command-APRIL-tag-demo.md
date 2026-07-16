@@ -6,5 +6,7 @@ To execute the one command demonstration of the use of APRIL tags:
 
 ```
 ssh roboquest@<ROBOT_IP>
-sudo /home/roboquest/april_demo.py --waypoints five --ros_domain_id 99
+sudo /home/roboquest/april_demo.py --waypoints five
 ```
+
+The --waypoints option accepts a comma-separated list of waypoints. The robot will try to follow that path, in order.
