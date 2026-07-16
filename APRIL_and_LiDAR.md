@@ -2,7 +2,7 @@
 
 This is a detailed description of each of the individual pieces of the demonstration. Following this procedure will give you a reasonable understanding of everything required and how the demonstration might be customized.
 
-For a single command to run the demonstration, see [One command demo](url)
+For a single command to run the demonstration, see [One command demo](https://github.com/billmania/roboquest_addons/wiki/One_command_APRIL_tag_demo)
 
 ## Software requirements
   * the rpi-image-gen rq-lidar-april image
