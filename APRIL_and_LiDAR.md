@@ -125,7 +125,7 @@ avoidance_cycles = 15  # travel this many cycle forward to get away from obstacl
 ahead_angle_deg = 10  # ahead obstacles are within this many degrees of dead ahead
 side_angle_deg = 30  # side obstacles are up to this many degrees off of ahead
 ```
-To modify the default values, copy the file config/default_nav_params.yaml to the robot's /opt/persist/nav_params.yaml and then edit the content of /opt/persist/nav_params.yaml.
+To modify the default parameter values, copy the file config/default_nav_params.yaml to the robot's /opt/persist/nav_params.yaml and then edit the content of /opt/persist/nav_params.yaml.
 
   * verify the camera
 ```
