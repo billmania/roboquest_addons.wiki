@@ -122,7 +122,7 @@ tag_trans_trim = 0.0  # add this many meters to range of tag
 tag_trans_factor = 1.0  # multiply range of tag by this constant
 tag_close_enough = 0.5  # at this distance to tag, it has been "touched"
 avoidance_cycles = 15  # travel this many cycle forward to get away from obstacle
-ahead_angle_deg = 10  # ahead obstacles are within this many degress of dead ahead
+ahead_angle_deg = 10  # ahead obstacles are within this many degrees of dead ahead
 side_angle_deg = 30  # side obstacles are up to this many degrees off of ahead
 ```
   * verify the camera
