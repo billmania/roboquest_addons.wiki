@@ -13,4 +13,4 @@ The --waypoints option accepts a comma-separated list of waypoints. The robot wi
 
 ## Changing parameters
 
-The default parameter values for the demo are in the roboquest_addons repository, in the file config/default_nav_params.yaml. To modify any parameter, copy default_nav_params.yaml onto the robot's filesystem as /opt/persist/nav_params.yaml. Use your preferred text editor to modify the contents of /opt/persist/nav_params.yaml.
+The default parameter values for the demo are in the roboquest_addons repository, in the file [config/default_nav_params.yaml](https://github.com/billmania/roboquest_addons/raw/refs/heads/main/config/default_nav_params.yaml). To modify any parameter, copy default_nav_params.yaml onto the robot's filesystem as /opt/persist/nav_params.yaml. Then, use your preferred text editor (vim or nano) to modify the contents of /opt/persist/nav_params.yaml.
