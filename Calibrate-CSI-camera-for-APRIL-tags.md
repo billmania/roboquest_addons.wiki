@@ -37,7 +37,6 @@ sudo rpicam-hello --list-cameras | grep '^0 : ov5647 ' | \
 ```
 5. start the rq_core container
 ```
-export $(grep --text ROS_DOMAIN_ID /opt/updater/updater.log | tail -1 | sed -e 's/^.* ROS_DOMAIN_ID=/export ROS_DOMAIN_ID=/')
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
 
 docker run \
@@ -46,7 +45,7 @@ docker run \
     --privileged \
     --network host \
     --ipc host \
-    --env "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}" \
+    --env "ROS_DOMAIN_ID=99" \
     --device /dev/gpiomem:/dev/gpiomem \
     --device /dev/i2c-1:/dev/i2c-1 \
     --device /dev/i2c-6:/dev/i2c-6 \
@@ -57,7 +56,7 @@ docker run \
     -v /opt/persist:${PERSIST_DIR} \
     -v ros_logs:/root/.ros/log \
     --name rq_core_25.1rc3 \
-    "registry.q4excellence.com:5678/rq_core_25.1rc3"
+    "rq_core_25.1rc3"
 ```
 
 ## On the RQ Terminal
@@ -76,7 +75,7 @@ sudo apt install -y \
 3. set environment variables
 ```
 source /opt/ros/humble/setup.bash
-export ROS_DOMAIN_ID=<YOUR ROBOT>
+export ROS_DOMAIN_ID=99
 ```
 4. confirm frames are available
 ```
