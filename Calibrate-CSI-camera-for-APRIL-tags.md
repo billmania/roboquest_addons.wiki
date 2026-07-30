@@ -21,19 +21,19 @@ sudo systemctl stop roboquest-updater.service
 ```
 3. Confirm the presence of the camera
 ```
-sudo libcamera-hello --list-cameras # camera 0 must be an ov5647
+sudo rpicam-hello --list-cameras # camera 0 must be an ov5647
 ```
 4. get the name of the camera
     1. save the output of this command and use it as <CAMERA_NAME> below
 ```
-sudo libcamera-hello --list-cameras | grep '^0 : ov5647 ' | \
+sudo rpicam-hello --list-cameras | grep '^0 : ov5647 ' | \
    sed \
         -e 's/^0 : ov5647 /ov5647 /' \
         -e 's/\[.*\]//' \
         -e 's/[()]//g' \
         -e 's/  / /g' \
         -e 's/[/@ ]/_/g' \
-        -e 's/$/_640x480/'
+        -e 's/$/_<WIDTHxHEIGHT>/'
 ```
 5. start the rq_core container
 ```
