@@ -80,6 +80,7 @@ export ROS_DOMAIN_ID=99
 4. confirm frames are available
 ```
 ros2 run rqt_image_view rqt_image_view
+ros2 topic hz /rq_camera_node0/image_raw
 ros2 topic echo --once --no-arr /rq_camera_node0/image_raw
 Ctl-C
 ```
