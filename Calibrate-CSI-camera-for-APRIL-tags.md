@@ -37,6 +37,8 @@ sudo rpicam-hello --list-cameras | grep '^0 : ov5647 ' | \
 ```
 5. start the rq_core container
 ```
+sudo -i
+
 export PERSIST_DIR="/usr/src/ros2ws/install/roboquest_core/share/roboquest_core/persist"
 
 docker run \
