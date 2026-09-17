@@ -57,8 +57,8 @@ docker run \
     -v /run/udev:/run/udev \
     -v /opt/persist:${PERSIST_DIR} \
     -v ros_logs:/root/.ros/log \
-    --name rq_core_25.1rc3 \
-    "rq_core_25.1rc3"
+    --name rq_core_26rc2 \
+    "registry.q4excellence.com:5678/rq_core_26rc2"
 ```
 
 ## On the RQ Terminal
