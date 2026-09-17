@@ -121,5 +121,6 @@ scp ost.yaml roboquest@<ROBOT IP>:~/
 ```
     2. ssh to the robot
 ```
+sudo mkdir -p /opt/persist/calibration
 sudo mv ost.yaml /opt/persist/calibration/<CAMERA_NAME>.yaml
 ```
