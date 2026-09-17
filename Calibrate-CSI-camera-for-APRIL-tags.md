@@ -106,6 +106,7 @@ With the checkerboard in view of the camera, you'll see output in the terminal s
 *** Added sample 1, p_x = 0.656, p_y = 0.398, p_size = 0.199, skew = 0.078
 ```
 and the calibration window will show colored lines overlaid on the image.
+
 6. move the checkerboard around
 Move it around the camera's Field of View, slowly and through the corners and the center, until the CALIBRATE button is enabled. Click the button, and then the SAVE
 
