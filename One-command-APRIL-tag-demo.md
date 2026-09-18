@@ -2,7 +2,17 @@
 
 For a more comprehensive demonstration and explanation, see the [APRIL tags and LiDAR demonstration](https://github.com/billmania/roboquest_addons/wiki/APRIL_and_LiDAR)
 
-To execute the one command demonstration of the use of APRIL tags, do the following. The very first time the april_demo.py script is run, all of the required software will be built on the robot. Depending on the quality of the robot's microSD and the throughput of its connection to the internet, this part will run for at least 30 minutes and possibly much longer.
+On a new robot, the demonstration script must be installed. This step is only required once.
+
+```
+ssh roboquest@<ROBOT_IP>
+wget https://github.com/billmania/roboquest_addons/raw/refs/heads/36-update-april_demopy-and-build_imagessh-for-rq_core-v26/scripts/april_demo.py
+chmod 0755 april_demo.py
+```
+
+Once the previous step has been completed once, the next step will actually run the demonstration.
+
+The very first time the april_demo.py script is run, all of the required software will be built on the robot. Depending on the quality of the robot's microSD and the throughput of its connection to the internet, this part will run for at least 30 minutes and possibly much longer.
 
 ```
 ssh roboquest@<ROBOT_IP>
