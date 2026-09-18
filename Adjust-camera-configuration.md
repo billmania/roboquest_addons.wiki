@@ -6,6 +6,9 @@ On a new robot, the script must be installed. This step is only required once on
 ssh roboquest@<ROBOT_IP>
 wget https://github.com/billmania/roboquest_core/raw/refs/heads/main/scripts/cam_tool.py
 chmod 0755 cam_tool.py
+cd /opt/persist
+wget https://github.com/billmania/roboquest_core/raw/refs/heads/main/config/rq_camera0.yaml
+chmod 0664 rq_camera0.yaml
 ```
 
 For robots equipped with an ArduCam CSI module, two aspects can be changed from the command line. The camera's resolution and frame rate can be changed. The changes are made using a command line utility as follows:
