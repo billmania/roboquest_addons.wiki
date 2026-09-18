@@ -2,7 +2,7 @@
 
 For robots equipped with an ArduCam CSI module, two aspects can be changed from the command line. The camera's resolution and frame rate can be changed. The changes are made using a command line utility as follows:
 ```
-ssh roboquest@<ROBOT IP>
+ssh roboquest@<ROBOT_IP>
 sudo /home/roboquest/cam_tool.py --help
 ```
 
