@@ -21,7 +21,10 @@ To fully utilize the rq_addons capabilities, it's necessary to be familiar with 
     * [Setup for APRIL tags](https://github.com/billmania/roboquest_addons/wiki/Setup-steps-for-APRIL-tags-with-Roboquest)
     * [Using APRIL tags](https://github.com/billmania/roboquest_addons/wiki/APRIL_tags)
   * APRIL tags and LiDAR
-    * [Demonstration of APRIL tag and LiDAR functionality](https://github.com/billmania/roboquest_addons/wiki/APRIL_and_LiDAR)
+    * [Multi-step Demonstration of APRIL tag and LiDAR functionality](https://github.com/billmania/roboquest_addons/wiki/APRIL_and_LiDAR)
+    * [One command APRIL tag demonstration](https://github.com/billmania/roboquest_addons/wiki/One-command-APRIL-tag-demo)
+    * [Calibrate camers](https://github.com/billmania/roboquest_addons/wiki/Calibrate-CSI-camera-for-APRIL-tags)
+    * [Adjust camera configuration](https://github.com/billmania/roboquest_addons/wiki/Adjust-camera-configuration)
   * Creating Roboquest microSD images
     * [Create images using rpi-image-gen](https://github.com/billmania/roboquest_addons/wiki/Creating-images-for-Roboquest-microSDs)
 
