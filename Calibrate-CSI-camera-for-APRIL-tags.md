@@ -79,14 +79,15 @@ sudo apt install -y \
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=99
 ```
-4. confirm frames are available
+4. use cam_tool.py to change the camera resolution
+5. confirm frames are available
 ```
 ros2 run rqt_image_view rqt_image_view
 ros2 topic hz /rq_camera_node0/image_raw
 ros2 topic echo --once --no-arr /rq_camera_node0/image_raw
 Ctl-C
 ```
-5. Run the calibration tool
+6. Run the calibration tool
     1. The --size argument below gives the rows and columns on the checkerboard. Both values start counting from the upper left corner of the checkerboard, from the starting black square to the last black square. The --square argument is the length of the side of each square, in meters.
 ```
 ros2 \
@@ -107,10 +108,10 @@ With the checkerboard in view of the camera, you'll see output in the terminal s
 ```
 and the calibration window will show colored lines overlaid on the image.
 
-6. move the checkerboard around
+7. move the checkerboard around
 Move it around the camera's Field of View, slowly and through the corners and the center, until the CALIBRATE button is enabled. Click the button, and then the SAVE
 
-7. move the calibration file to the robot
+8. move the calibration file to the robot
     1. Clicking SAVE created the file /tmp/calibrationdata.tar.gz on the RQ Terminal.
 
 ```
